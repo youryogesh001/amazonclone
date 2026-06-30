@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon.com Clone</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #e3e6e6;
+        }
+
+        .navbar {
+            height: 60px;
+            background-color: #0f1111;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 15px;
+        }
+
+        .border {
+            border: 1px solid transparent;
+        }
+
+        .border:hover {
+            border: 1px solid white;
+            border-radius: 2px;
+            cursor: pointer;
+        }
+
+        .logo {
+            background-image: url('https://pngimg.com/uploads/amazon/amazon_PNG11.png');
+            background-size: cover;
+            height: 35px;
+            width: 100px;
+            margin-top: 5px;
+        }
+
+        .add-first {
+            color: #cccccc;
+            font-size: 0.75rem;
+            margin-left: 15px;
+        }
+
+        .add-second {
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .add-icon {
+            display: flex;
+            align-items: center;
+        }
+
+        .add-icon i {
+            margin-right: 3px;
+            font-size: 1rem;
+        }
+
+        .nav-search {
+            display: flex;
+            justify-content: space-evenly;
+            background-color: pink;
+            width: 620px;
+            height: 40px;
+            border-radius: 4px;
+        }
+
+        .nav-search:hover {
+            border: 2px solid #febd69;
+        }
+
+        .search-select {
+            background-color: #f3f3f3;
+            width: 50px;
+            text-align: center;
+            border-top-left-radius: 4px;
+            border-bottom-left-radius: 4px;
+            border: none;
+        }
+
+        .search-input {
+            width: 100%;
+            font-size: 1rem;
+            border: none;
+            padding-left: 10px;
+            outline: none;
+        }
+
+        .search-icon {
+            width: 45px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            background-color: #febd69;
+            color: #0f1111;
+            border-top-right-radius: 4px;
+            border-bottom-right-radius: 4px;
+            cursor: pointer;
+        }
+
+        span {
+            font-size: 0.75rem;
+        }
+
+        .nav-second {
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .nav-cart {
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-cart i {
+            font-size: 24px;
+            margin-right: 5px;
+        }
+
+        .panel {
+            height: 40px;
+            background-color: #232f3e;
+            display: flex;
+            color: white;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 15px;
+            font-size: 0.85rem;
+        }
+
+        .panel-ops {
+            display: flex;
+            width: 70%;
+            gap: 15px;
+        }
+
+        .panel-ops p {
+            padding: 5px;
+        }
+
+        .panel-all {
+            font-weight: 700;
+            padding: 5px;
+        }
+
+        .hero-section {
+            background-image: url('https://images-eu.ssl-images-amazon.com/images/G/31/img23/Books/BB/JULY/988-X-375-Hero-Deals-Books-_pc._CB599553644_.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 350px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        .hero-msg {
+            background-color: white;
+            color: black;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            width: 95%;
+            margin-bottom: 25px;
+        }
+
+        .hero-msg a {
+            color: #007185;
+            text-decoration: none;
+        }
+
+        .shop-section {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-evenly;
+            background-color: #e3e6e6;
+            padding: 20px 0;
+        }
+
+        .box {
+            height: 400px;
+            width: 23%;
+            background-color: white;
+            padding: 20px 15px;
+            margin-bottom: 20px;
+        }
+
+        .box-content h2 {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+        }
+
+        .box-img {
+            height: 300px;
+            background-size: cover;
+            margin-bottom: 15px;
+        }
+
+        .box-content a {
+            color: #007185;
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+
+        footer {
+            margin-top: 40px;
+        }
+
+        .foot-panel1 {
+            background-color: #37475a;
+            color: white;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        .foot-panel1:hover {
+            background-color: #485769;
+        }
+
+        .foot-panel2 {
+            background-color: #232f3e;
+            color: white;
+            height: 400px;
+            display: flex;
+            justify-content: space-evenly;
+            padding-top: 50px;
+        }
+
+        ul p {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+
+        ul a {
+            display: block;
+            color: #dddddd;
+            font-size: 0.85rem;
+            text-decoration: none;
+            margin-bottom: 10px;
+        }
+
+        ul a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+            <div class="nav-logo border">
+                <div class="logo"></div>
+            </div>
+
+            <div class="nav-address border">
+                <p class="add-first">Deliver to</p>
+                <div class="add-icon">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <p class="add-second">India</p>
+                </div>
+            </div>
+
+            <div class="nav-search">
+                <select class="search-select">
+                    <option>All</option>
+                </select>
+                <input type="text" placeholder="Search Amazon" class="search-input">
+                <div class="search-icon">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+            </div>
+
+            <div class="nav-signin border">
+                <p><span>Hello, sign in</span></p>
+                <p class="nav-second">Account & Lists <i class="fa-solid fa-caret-down"></i></p>
+            </div>
+
+            <div class="nav-orders border">
+                <p><span>Returns</span></p>
+                <p class="nav-second">& Orders</p>
+            </div>
+
+            <div class="nav-cart border">
+                <i class="fa-solid fa-cart-shopping"></i>
+                Cart
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-all border">
+                <i class="fa-solid fa-bars"></i>
+                All
+            </div>
+            <div class="panel-ops">
+                <p class="border">Today's Deals</p>
+                <p class="border">Customer Service</p>
+                <p class="border">Registry</p>
+                <p class="border">Gift Cards</p>
+                <p class="border">Sell</p>
+            </div>
+            <div class="panel-deals border">
+                Shop deals in Electronics
+            </div>
+        </div>
+    </header>
+
+    <div class="hero-section">
+        <div class="hero-msg">
+            <p>You are on amazon.com. You can also shop on Amazon India for exceptional fast delivery. <a href="#">Click here to go to amazon.in</a></p>
+        </div>
+    </div>
+
+    <main class="shop-section">
+        <div class="box">
+            <div class="box-content">
+                <h2>Clothes & Fashion</h2>
+                <div class="box-img" style="background-image: url('https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500');"></div>
+                <a href="#">See more</a>
+            </div>
+        </div>
+        <div class="box">
+            <div class="box-content">
+                <h2>Health & Personal Care</h2>
+                <div class="box-img" style="background-image: url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=500');"></div>
+                <a href="#">See more</a>
+            </div>
+        </div>
+        <div class="box">
+            <div class="box-content">
+                <h2>Home & Furniture</h2>
+                <div class="box-img" style="background-image: url('https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=500');"></div>
+                <a href="#">See more</a>
+            </div>
+        </div>
+        <div class="box">
+            <div class="box-content">
+                <h2>Electronics & Gadgets</h2>
+                <div class="box-img" style="background-image: url('https://images.unsplash.com/photo-1498049794561-7780e7231661?w=500');"></div>
+                <a href="#">See more</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="foot-panel1">
+            Back to Top
+        </div>
+        <div class="foot-panel2">
+            <ul>
+                <p>Get to Know Us</p>
+                <a href="#">Careers</a>
+                <a href="#">Blog</a>
+                <a href="#">About Amazon</a>
+                <a href="#">Investor Relations</a>
+            </ul>
+            <ul>
+                <p>Make Money with Us</p>
+                <a href="#">Sell products on Amazon</a>
+                <a href="#">Sell on Amazon Business</a>
+                <a href="#">Become an Affiliate</a>
+                <a href="#">Advertise Your Products</a>
+            </ul>
+            <ul>
+                <p>Amazon Payment Products</p>
+                <a href="#">Amazon Business Card</a>
+                <a href="#">Shop with Points</a>
+                <a href="#">Reload Your Balance</a>
+                <a href="#">Amazon Currency Converter</a>
+            </ul>
+            <ul>
+                <p>Let Us Help You</p>
+                <a href="#">Amazon and COVID-19</a>
+                <a href="#">Your Account</a>
+                <a href="#">Your Orders</a>
+                <a href="#">Shipping Rates & Policies</a>
+            </ul>
+        </div>
+    </footer>
+
+</body>
+</html>
